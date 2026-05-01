@@ -1,0 +1,16 @@
+<launch>
+
+    <group>
+        <push-ros-namespace namespace="control"/>
+        <!-- ibus_reader -->
+        <node pkg="ibus_reader" exec="ibus_reader" name="read" output="screen"/>
+        <!-- twist-to-usb -->
+        <node pkg="twist_to_usb" exec="twist_to_usb" name="twist_to_usb_node" output="screen"/>
+    </group>
+
+        <!-- sensing launcher  -->
+    <!-- <include file="$(find-pkg-share robot_launch)/launch/robot_sensing_launch.xml"/> -->
+    <!-- controls launcher  -->
+    <include file="$(find-pkg-share robot_launch)/launch/robot_control_launch.xml" />
+
+</launch>
